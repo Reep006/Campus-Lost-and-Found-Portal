@@ -1,0 +1,288 @@
+﻿
+/* =========================================
+   GENERAL PAGE SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.body-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.site-header {
+    width: 100%;
+    background-color: #193b58;
+}
+
+.site-navbar {
+    max-width: 1200px;
+    min-height: 70px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-brand {
+    color: white !important;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+    .nav-links a {
+        color: white !important;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+        .nav-links a:hover {
+            color: #b9dcff !important;
+        }
+
+/* =========================================
+   GLOBAL SEARCH
+========================================= */
+
+.global-search-area {
+    width: 100%;
+    padding: 18px 15px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+.global-search-inner {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.global-search-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.global-search-form {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+
+.global-search-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none !important;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.global-search-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background-color: #1769aa;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .global-search-button:hover {
+        background-color: #10558c;
+    }
+
+/* =========================================
+   TABLE RESPONSIVENESS
+========================================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+}
+
+/* =========================================
+   FORM RESPONSIVENESS
+========================================= */
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    width: 100%;
+    padding: 20px 10px;
+    margin-top: 30px;
+    text-align: center;
+    background-color: #193b58;
+    color: white;
+}
+
+    .site-footer p {
+        margin: 0;
+    }
+
+/* =========================================
+   TABLET VIEW
+========================================= */
+
+@media screen and (max-width: 992px) {
+
+    .site-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .body-content {
+        padding: 12px;
+    }
+}
+
+/* =========================================
+   MOBILE VIEW
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .site-navbar {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .site-brand {
+        font-size: 19px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+    }
+
+        .nav-links a {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+    .global-search-area {
+        padding: 15px 12px;
+    }
+
+    .global-search-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .global-search-input {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .global-search-button {
+        width: 100%;
+    }
+
+    .body-content {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .btn {
+        margin: 3px 0;
+    }
+
+    .table-responsive table {
+        min-width: 700px;
+    }
+
+    .site-footer {
+        font-size: 13px;
+        padding: 16px 8px;
+    }
+}

@@ -1,0 +1,247 @@
+﻿
+@model CampusLostFound.Models.Item
+
+@{
+    ViewBag.Title = "Edit Item";
+}
+
+<style>
+    .edit-container {
+        max-width: 750px;
+        margin: 35px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.10);
+    }
+
+        .edit-container h2 {
+            color: #193b59;
+            margin-bottom: 10px;
+        }
+
+    .edit-description {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .edit-group {
+        margin-bottom: 18px;
+    }
+
+        .edit-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #333;
+        }
+
+    .edit-control {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 15px;
+    }
+
+        .edit-control:focus {
+            outline: none;
+            border-color: #1976b9;
+        }
+
+    .edit-image {
+        max-width: 180px;
+        max-height: 180px;
+        display: block;
+        margin: 10px 0;
+        border-radius: 7px;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .edit-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .btn-save {
+        background: #1976b9;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .btn-back {
+        background: #626e78;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .field-error {
+        color: #d32f2f;
+        font-size: 13px;
+    }
+
+    .validation-summary-errors {
+        color: #d32f2f;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="edit-container">
+
+    <h2>Edit Item Details</h2>
+
+    <p class="edit-description">
+        Update the lost or found item information below.
+    </p>
+
+    @using (Html.BeginForm(
+        "Edit",
+        "Items",
+        FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(m => m.ItemId)
+        @Html.HiddenFor(m => m.ItemType)
+        @Html.HiddenFor(m => m.Status)
+        @Html.HiddenFor(m => m.ImagePath)
+
+        @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.ItemName)
+
+            @Html.TextBoxFor(m => m.ItemName,
+                     new { @class = "edit-control", placeholder = "Enter item name" })
+
+            @Html.ValidationMessageFor(m => m.ItemName,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.Category)
+
+            @Html.TextBoxFor(m => m.Category,
+                     new { @class = "edit-control", placeholder = "Enter category" })
+
+            @Html.ValidationMessageFor(m => m.Category,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.Description)
+
+            @Html.TextAreaFor(m => m.Description,
+                     new
+                     {
+                         @class = "edit-control",
+                         rows = "4",
+                         placeholder = "Enter item description"
+                     })
+
+            @Html.ValidationMessageFor(m => m.Description,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            <label>Report Type</label>
+
+            <input type="text"
+                   class="edit-control"
+                   value="@Model.ItemType"
+                   readonly />
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.ItemDate)
+
+            @Html.TextBoxFor(m => m.ItemDate,
+                     "{0:yyyy-MM-dd}",
+                     new { @class = "edit-control", type = "date" })
+
+            @Html.ValidationMessageFor(m => m.ItemDate,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.Location)
+
+            @Html.TextBoxFor(m => m.Location,
+                     new { @class = "edit-control", placeholder = "Enter location" })
+
+            @Html.ValidationMessageFor(m => m.Location,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.ContactName)
+
+            @Html.TextBoxFor(m => m.ContactName,
+                     new { @class = "edit-control", placeholder = "Enter contact name" })
+
+            @Html.ValidationMessageFor(m => m.ContactName,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            @Html.LabelFor(m => m.ContactInfo)
+
+            @Html.TextBoxFor(m => m.ContactInfo,
+                     new { @class = "edit-control", placeholder = "Enter phone or email" })
+
+            @Html.ValidationMessageFor(m => m.ContactInfo,
+                     "", new { @class = "field-error" })
+        </div>
+
+        <div class="edit-group">
+            <label>Current Item Image</label>
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Url.Content(Model.ImagePath)"
+                     alt="Current item image"
+                     class="edit-image" />
+            }
+            else
+            {
+                <p>No image uploaded.</p>
+            }
+        </div>
+
+        <div class="edit-group">
+            <label for="image">Upload New Image (Optional)</label>
+
+            <input type="file"
+                   name="image"
+                   id="image"
+                   class="edit-control"
+                   accept=".jpg,.jpeg,.png,.gif" />
+
+            <small>Allowed formats: JPG, JPEG, PNG, GIF. Maximum size: 5 MB.</small>
+        </div>
+
+        <div class="edit-buttons">
+
+            <button type="submit" class="btn-save">
+                Save Changes
+            </button>
+
+            <a href="@Url.Action("Index", "Admin")" class="btn-back">
+                Back to Dashboard
+            </a>
+
+        </div>
+    }
+
+</div>
